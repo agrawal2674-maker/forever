@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Forever</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #ff8fab;
+    --rose-deep: #e05780;
+    --gold: #ffd6a5;
+    --ink: #fff;
+    --glass: rgba(20, 10, 30, 0.42);
+    --glass-border: rgba(255, 255, 255, 0.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--ink);
+    background: #120818;
+    overflow-x: hidden;
+  }
+
+  /* Background layers crossfade per question */
+  .bg {
+    position: fixed; inset: 0;
+    background-size: cover; background-position: center;
+    opacity: 0; transform: scale(1.08);
+    transition: opacity 1.6s ease, transform 12s ease;
+    z-index: 0;
+  }
+  .bg.on { opacity: 1; transform: scale(1); }
+  .bg::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.15) 0%, rgba(10,0,20,0.65) 100%);
+  }
+  .bg-intro { background-image: linear-gradient(135deg,#3a0ca3,#7209b7 40%,#f72585), url('https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1920&q=80'); background-blend-mode: soft-light; }
+  .bg-aurora  { background-image: url('https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1920&q=80'); }
+  .bg-wedding { background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&q=80'); }
+  .bg-paris   { background-image: url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1920&q=80'); }
+  .bg-home    { background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80'); }
+  .bg-stars   { background-image: url('https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1920&q=80'); }
+  .bg-final   { background-image: url('https://images.unsplash.com/photo-1483347756197-71ef80e95f73?w=1920&q=80'); }
+
+  /* Floating hearts */
+  #hearts { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .heart {
+    position: absolute; bottom: -40px;
+    color: var(--rose); opacity: 0.8;
+    animation: float linear forwards;
+    text-shadow: 0 0 12px rgba(255,143,171,0.8);
+  }
+  @keyframes float {
+    to { transform: translateY(-115vh) translateX(var(--drift)) rotate(var(--spin)); opacity: 0; }
+  }
+
+  main {
+    position: relative; z-index: 2;
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px 16px;
+  }
+  .card {
+    width: 100%; max-width: 620px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+    padding: 40px 32px;
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+    text-align: center;
+    animation: rise 0.9s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(30px) scale(.97); } to { opacity: 1; transform: none; } }
+
+  .script { font-family: 'Great Vibes', cursive; font-weight: 400; }
+  h1.script { font-size: clamp(44px, 9vw, 72px); line-height: 1.05; color: var(--gold); text-shadow: 0 2px 20px rgba(255,214,165,0.5); }
+  h2 { font-size: clamp(26px, 5vw, 34px); font-weight: 600; line-height: 1.25; margin: 6px 0 10px; }
+  .eyebrow { letter-spacing: 0.3em; text-transform: uppercase; font-size: 13px; color: var(--rose); }
+  p.lead { font-size: 20px; font-style: italic; opacity: 0.92; margin: 14px 0 28px; line-height: 1.5; }
+
+  .progress { display: flex; gap: 8px; justify-content: center; margin-bottom: 20px; }
+  .progress span { width: 30px; height: 4px; border-radius: 4px; background: rgba(255,255,255,0.25); transition: background .4s; }
+  .progress span.done { background: var(--rose); box-shadow: 0 0 8px var(--rose); }
+
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  @media (max-width: 520px) { .options { grid-template-columns: 1fr; } .card { padding: 32px 20px; } }
+  .opt {
+    font: inherit; font-size: 19px; color: var(--ink);
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 16px; padding: 16px 14px;
+    cursor: pointer; text-align: left;
+    display: flex; gap: 12px; align-items: center;
+    transition: transform .2s, background .2s, border-color .2s, box-shadow .2s;
+  }
+  .opt .emo { font-size: 26px; }
+  .opt small { display: block; font-size: 15px; opacity: .75; font-style: italic; }
+  .opt:hover { transform: translateY(-2px); background: rgba(255,143,171,0.18); border-color: var(--rose); }
+  .opt.sel { background: rgba(224,87,128,0.45); border-color: var(--rose); box-shadow: 0 0 24px rgba(255,143,171,0.55); }
+
+  textarea, input[type=text] {
+    width: 100%; font: inherit; font-size: 20px; color: var(--ink);
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 16px; padding: 16px; margin-top: 8px;
+    resize: vertical; outline: none;
+  }
+  textarea::placeholder, input::placeholder { color: rgba(255,255,255,0.55); font-style: italic; }
+  textarea:focus, input:focus { border-color: var(--rose); box-shadow: 0 0 18px rgba(255,143,171,0.4); }
+  .custom { margin-top: 12px; }
+
+  .btn {
+    margin-top: 28px;
+    font: inherit; font-size: 21px; font-weight: 600; letter-spacing: .04em;
+    color: #fff; border: 0; cursor: pointer;
+    padding: 15px 38px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--rose-deep), #b5179e);
+    box-shadow: 0 10px 30px rgba(224,87,128,0.5);
+    transition: transform .2s, box-shadow .2s, opacity .2s;
+  }
+  .btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 40px rgba(224,87,128,0.7); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+  .btn.ghost { background: transparent; border: 1px solid rgba(255,255,255,.4); box-shadow: none; font-size: 17px; padding: 10px 24px; }
+  .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  .pulse { animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 10px 30px rgba(224,87,128,.5);} 50% { box-shadow: 0 10px 50px rgba(255,143,171,.95);} }
+
+  /* Summary / letter */
+  .letter { text-align: left; margin: 20px 0 8px; }
+  .letter .item { padding: 14px 0; border-bottom: 1px dashed rgba(255,255,255,0.22); }
+  .letter .item:last-child { border-bottom: 0; }
+  .letter .q { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--rose); }
+  .letter .a { font-size: 22px; margin-top: 4px; }
+  .seal { font-size: 54px; margin: 6px 0; filter: drop-shadow(0 0 14px rgba(255,80,120,.8)); animation: beat 1.2s infinite; display: inline-block; }
+  @keyframes beat { 0%,100% { transform: scale(1);} 15% { transform: scale(1.18);} 30% { transform: scale(1);} 45% { transform: scale(1.12);} }
+  .toast { margin-top: 14px; font-style: italic; color: var(--gold); min-height: 1.4em; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="bg bg-intro on" data-bg="intro"></div>
+<div class="bg bg-aurora"  data-bg="aurora"></div>
+<div class="bg bg-wedding" data-bg="wedding"></div>
+<div class="bg bg-paris"   data-bg="paris"></div>
+<div class="bg bg-home"    data-bg="home"></div>
+<div class="bg bg-stars"   data-bg="stars"></div>
+<div class="bg bg-final"   data-bg="final"></div>
+
+<div id="hearts"></div>
+<main id="app"></main>
+
+<script>
+  // ---- Personalize here ----
+  const HER_NAME   = 'my love';      // e.g. 'Priya'
+  const HIS_NAME   = 'Atul';
+  const ATUL_PHONE = '';             // WhatsApp number with country code, digits only, e.g. '14085551234'. Empty = she picks the chat.
+  // --------------------------
+
+  const QUESTIONS = [
+    {
+      bg: 'aurora', eyebrow: 'Chapter One · The Honeymoon',
+      title: 'Where do we disappear to, right after "I do"?',
+      lead: 'Close your eyes. Just you, me, and somewhere the world can\'t find us.',
+      options: [
+        { emo: '🌌', label: 'Under the Northern Lights', sub: 'A glass igloo in Lapland, wrapped in one blanket' },
+        { emo: '🏝️', label: 'Maldives overwater villa', sub: 'Turquoise water beneath our bed' },
+        { emo: '🇬🇷', label: 'Santorini sunsets', sub: 'White walls, blue domes, wine at dusk' },
+        { emo: '🗻', label: 'Kyoto in cherry blossom', sub: 'Lantern walks and quiet temples' },
+      ],
+      custom: 'Or somewhere only you would think of…'
+    },
+    {
+      bg: 'wedding', eyebrow: 'Chapter Two · The Big Day',
+      title: 'What does our wedding feel like?',
+      lead: 'The day you walk toward me and every other face blurs.',
+      options: [
+        { emo: '🪷', label: 'Grand and traditional', sub: 'Mehendi, sangeet, baraat, the whole celebration' },
+        { emo: '🌅', label: 'Barefoot on a beach', sub: 'Vows at golden hour, ocean as our witness' },
+        { emo: '🏰', label: 'A villa on Lake Como', sub: 'Italian summer, string lights, a dance under the stars' },
+        { emo: '🌿', label: 'Small and intimate', sub: 'A garden, our favorite people, every moment ours' },
+      ],
+      custom: 'Or describe your dream…'
+    },
+    {
+      bg: 'paris', eyebrow: 'Chapter Three · Our First Dance',
+      title: 'Which song do we sway to as husband and wife?',
+      lead: 'The one that will make us look at each other across any room, for the rest of our lives.',
+      text: 'Our song is…'
+    },
+    {
+      bg: 'home', eyebrow: 'Chapter Four · Our Forever Home',
+      title: 'Where do we wake up every morning?',
+      lead: 'Coffee, your sleepy smile, and a view that\'s ours.',
+      options: [
+        { emo: '🏔️', label: 'Cabin in the mountains', sub: 'Fireplace, snow outside, you in my hoodie' },
+        { emo: '🌃', label: 'City penthouse', sub: 'Skyline views and late night rooftop talks' },
+        { emo: '🌊', label: 'House by the sea', sub: 'Sound of waves, sandy feet, long walks' },
+        { emo: '🌻', label: 'Home with a garden', sub: 'Flowers, a swing, and a dog (or three)' },
+      ],
+      custom: 'Or paint your own picture…'
+    },
+    {
+      bg: 'stars', eyebrow: 'Chapter Five · A Promise',
+      title: 'What is one promise you want from me, every single day, forever?',
+      lead: 'Anything at all. I\'m listening, and I mean to keep it.',
+      text: 'Promise me that you will…'
+    }
+  ];
+
+  const app = document.getElementById('app');
+  const answers = [];
+  let step = -1;
+
+  function setBg(name) {
+    document.querySelectorAll('.bg').forEach(b => b.classList.toggle('on', b.dataset.bg === name));
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  function progress(i) {
+    return '<div class="progress">' + QUESTIONS.map((_, k) => `<span class="${k <= i ? 'done' : ''}"></span>`).join('') + '</div>';
+  }
+
+  function intro() {
+    setBg('intro');
+    app.innerHTML = `
+      <div class="card">
+        <div class="eyebrow">For ${esc(HER_NAME)}, from ${esc(HIS_NAME)}</div>
+        <h1 class="script" style="margin:12px 0 4px">Our Forever</h1>
+        <p class="lead">I keep daydreaming about the rest of our lives.<br>
+        I want to see it through your eyes.<br>
+        Five little questions. Answer with your heart. 💕</p>
+        <button class="btn pulse" id="go">I'm ready ✨</button>
+      </div>`;
+    document.getElementById('go').onclick = () => { burst(18); next(); };
+  }
+
+  function question(i) {
+    const q = QUESTIONS[i];
+    setBg(q.bg);
+    const isText = !!q.text;
+    app.innerHTML = `
+      <div class="card" key="${i}">
+        ${progress(i)}
+        <div class="eyebrow">${q.eyebrow}</div>
+        <h2>${q.title}</h2>
+        <p class="lead" style="margin-bottom:20px">${q.lead}</p>
+        ${isText
+          ? `<textarea id="txt" rows="3" placeholder="${esc(q.text)}"></textarea>`
+          : `<div class="options">${q.options.map((o, k) => `
+              <button class="opt" data-k="${k}"><span class="emo">${o.emo}</span><span>${o.label}<small>${o.sub}</small></span></button>`).join('')}
+            </div>
+            <input type="text" class="custom" id="txt" placeholder="${esc(q.custom)}">`}
+        <div class="row">
+          ${i > 0 ? '<button class="btn ghost" id="back">← back</button>' : ''}
+          <button class="btn" id="nxt" disabled>${i === QUESTIONS.length - 1 ? 'Seal it with love 💌' : 'Next ♥'}</button>
+        </div>
+      </div>`;
+
+    const nxt = document.getElementById('nxt');
+    const txt = document.getElementById('txt');
+    let picked = null;
+
+    const refresh = () => { nxt.disabled = !(picked !== null || txt.value.trim()); };
+
+    document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      document.querySelectorAll('.opt').forEach(x => x.classList.remove('sel'));
+      b.classList.add('sel'); picked = +b.dataset.k; txt.value = '';
+      burst(5, b); refresh();
+    });
+    txt.oninput = () => {
+      if (!isText && txt.value.trim()) { picked = null; document.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); }
+      refresh();
+    };
+
+    // restore previous answer when going back
+    const prev = answers[i];
+    if (prev) {
+      if (prev.k !== undefined) { document.querySelector(`.opt[data-k="${prev.k}"]`).classList.add('sel'); picked = prev.k; }
+      else txt.value = prev.a;
+      refresh();
+    }
+
+    nxt.onclick = () => {
+      answers[i] = picked !== null
+        ? { q: q.title, a: q.options[picked].emo + ' ' + q.options[picked].label, k: picked }
+        : { q: q.title, a: txt.value.trim() };
+      burst(10); next();
+    };
+    const back = document.getElementById('back');
+    if (back) back.onclick = () => { step -= 2; next(); };
+    if (isText) txt.focus();
+  }
+
+  function shareText() {
+    const lines = answers.map((x, i) => `${i + 1}. ${x.q}\n   ➜ ${x.a}`).join('\n\n');
+    return `💍 ${HIS_NAME}, I answered your questions about our forever…\n\n${lines}\n\nNow it's your turn to make it real. ❤️`;
+  }
+  function shareUrl() {
+    if (!/^https?:/.test(location.protocol)) return '';
+    const data = btoa(unescape(encodeURIComponent(JSON.stringify(answers.map(x => ({ q: x.q, a: x.a }))))));
+    return location.origin + location.pathname + '#love=' + data;
+  }
+
+  function letter(list, heading, sub) {
+    return `
+      <div class="seal">💌</div>
+      <h1 class="script">${heading}</h1>
+      <p class="lead" style="margin:10px 0 0">${sub}</p>
+      <div class="letter">${list.map(x => `
+        <div class="item"><div class="q">${esc(x.q)}</div><div class="a">${esc(x.a)}</div></div>`).join('')}
+      </div>`;
+  }
+
+  function finale() {
+    setBg('final');
+    burst(40);
+    app.innerHTML = `
+      <div class="card">
+        ${letter(answers, 'Sealed with love', `This is the life you just dreamed up, ${esc(HER_NAME)}.<br>Now send it to ${esc(HIS_NAME)}, so he knows exactly what to make come true.`)}
+        <button class="btn pulse" id="wa">Send to ${esc(HIS_NAME)} on WhatsApp 💚</button>
+        <div class="row">
+          <button class="btn ghost" id="share">Share another way</button>
+          <button class="btn ghost" id="copy">Copy my answers</button>
+        </div>
+        <div class="toast" id="toast"></div>
+      </div>`;
+
+    const full = () => { const u = shareUrl(); return shareText() + (u ? '\n\n' + u : ''); };
+    const toast = m => { document.getElementById('toast').textContent = m; };
+
+    document.getElementById('wa').onclick = () => {
+      const base = ATUL_PHONE ? `https://wa.me/${ATUL_PHONE}` : 'https://wa.me/';
+      window.open(`${base}?text=${encodeURIComponent(full())}`, '_blank');
+    };
+    document.getElementById('share').onclick = async () => {
+      if (navigator.share) {
+        try { await navigator.share({ title: 'Our Forever 💍', text: full() }); } catch (e) {}
+      } else {
+        location.href = `sms:?&body=${encodeURIComponent(full())}`;
+      }
+    };
+    document.getElementById('copy').onclick = async () => {
+      try { await navigator.clipboard.writeText(full()); toast('Copied. Paste it to ' + HIS_NAME + ' 💕'); }
+      catch (e) { toast('Could not copy, try the WhatsApp button'); }
+    };
+  }
+
+  // When Atul opens a shared link, show her answers
+  function receiver(list) {
+    setBg('final');
+    burst(40);
+    app.innerHTML = `
+      <div class="card">
+        ${letter(list, 'She said…', `Here is the forever she dreamed of, ${esc(HIS_NAME)}.<br>Better start planning. 😉`)}
+      </div>`;
+  }
+
+  function next() {
+    step++;
+    if (step < 0) { step = -1; return intro(); }
+    if (step < QUESTIONS.length) question(step);
+    else finale();
+  }
+
+  // Hearts
+  const heartsEl = document.getElementById('hearts');
+  const glyphs = ['♥', '❤', '💕', '✦', '♡'];
+  function heart(x, y) {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+    h.style.left = (x ?? Math.random() * 100 + 'vw');
+    if (y !== undefined) h.style.bottom = y;
+    h.style.fontSize = (12 + Math.random() * 22) + 'px';
+    h.style.setProperty('--drift', (Math.random() * 160 - 80) + 'px');
+    h.style.setProperty('--spin', (Math.random() * 80 - 40) + 'deg');
+    const dur = 6 + Math.random() * 6;
+    h.style.animationDuration = dur + 's';
+    heartsEl.appendChild(h);
+    setTimeout(() => h.remove(), dur * 1000);
+  }
+  function burst(n, el) {
+    for (let i = 0; i < n; i++) {
+      setTimeout(() => {
+        if (el) {
+          const r = el.getBoundingClientRect();
+          heart((r.left + r.width / 2 + (Math.random() * 60 - 30)) + 'px', (innerHeight - r.top) + 'px');
+        } else heart();
+      }, i * 60);
+    }
+  }
+  setInterval(() => heart(), 900);
+
+  // Boot
+  const m = location.hash.match(/love=([^&]+)/);
+  if (m) {
+    try { receiver(JSON.parse(decodeURIComponent(escape(atob(m[1]))))); }
+    catch (e) { intro(); }
+  } else intro();
+</script>
+</body>
+</html>
